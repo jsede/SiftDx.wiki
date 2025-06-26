@@ -38,7 +38,32 @@ If you intend on spiking-in ERCC controls, it is advised to `cat` the ERCC seque
 2. `blastdbcmd -entry all -db core_nt core_nt.fasta`
 3. `minimap2 -d core_nt.mmi core_nt.fasta`
 
+### Diamond Database
+1. Download NR Database (Aspera or whatever you prefer)
+2. `blastdbcmd -entry all -db NR NR.fasta`
+3. `diamond makedb --in NR.fasta -d nr_clus90_tax
 
+### Accession2taxid
+1. Download nucl_gb, nucl_wgs, prot, dead_prot from https://ftp.ncbi.nih.gov/pub/taxonomy/accession2taxid/
+2. Run the setup.py script, which will convert these databases into SQL format
+
+## Local Nextflow Config Set-Up
+A blank local.config file is supplied in the GitHub Repo, this is for you to provide the paths of the databases set up above.
+>`params {
+>> kraken2_db = Path to the folder containing the Human Pangenome Database (with the kraken2 files inside)\
+>>bowtie2_index = Path to the Bowtie2 index WITHOUT ERCC. If you followed the guide above, then the base name is T2T-CHM13v2.0-IPD-IMGT-HLAv3.55-Mito\
+>>bowtie2_index_ercc = Path to the Bowtie2 index WITH ERCC. If you followed the guide above, then the base name is T2T-CHM13v2.0-IPD-IMGT-HLAv3.55-Mito-ERCC\
+>>ercc_config = Path to the expected ERCC file\
+>>sortmerna_db = Path to Sortmerna fasta file\
+>>mm2_index = Path to Core NT or NT Minimap2 database (provide the .mmi file)\
+>>pluspf_db = Path to Kraken2 PlusPF database\
+>>diamond_db = Path To Diamond NR Clus90 database (provide the .dmnd file)\
+>>blast_db = Path to Blast Core NT or NT Database\
+>>database = Path to folder containing all 4 Accession2Taxid SQL index files\
+>>taxdump = Path to Taxdump\
+>>entrez_email = Email to NCBI Entrez Account\
+>>entrez_api_key = API Key to NCBI Entrez Account\
+>}`
 
 
 
