@@ -1,5 +1,3 @@
-# Z-Score Interpretation
-
 Similar to the Z-scoring from CZ ID. The results of SiftDx can be interpreted using this guide.\
 Taxa present in both the sample and negative control will have their Z-Score calculated with the following equation.
 
